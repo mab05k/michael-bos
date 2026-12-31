@@ -575,7 +575,7 @@ import InnerLayout from '../layouts/InnerLayout.astro';
       <article class="role">
         <div class="role-meta">
           <span class="dates">Jan 2026 — Present</span>
-          <span class="fact">15 people · 3 teams</span>
+          <span class="fact">14 people · 3 teams</span>
           <span class="fact">Agentic platform</span>
           <div class="pill-row">
             <span class="pill active"><span class="dot"></span>Current role</span>
@@ -584,17 +584,17 @@ import InnerLayout from '../layouts/InnerLayout.astro';
         <div class="role-body">
           <div class="title">Senior Software Engineering Manager</div>
           <p class="desc">
-            Lead <strong>15 people across three engineering teams</strong>. My two
-            original teams have two Team Leads and nine engineers. In Q4 2026 I also
-            took on a third team of <strong>four senior engineers building
-            Guidepoint&rsquo;s new agentic platform</strong>.
+            Lead <strong>14 people across three engineering teams</strong>, covering
+            the core CRM, the agentic platform, and AskGP.
           </p>
           <ul class="actions-list">
-            <li><span class="num">01</span><span>Leading the rebuild of Guidepoint&rsquo;s <strong>agentic platform on Catalyst (Dapr)</strong>. The platform will run the Request lifecycle, with agents that each manage a discrete workflow, and is designed around the CTO&rsquo;s requirements for <strong>agent reusability and extensibility</strong>.</span></li>
-            <li><span class="num">02</span><span>Planning the migration of all existing agents onto the platform in <span class="clay">Q1 2027</span>.</span></li>
-            <li><span class="num">03</span><span>Staffing the platform work with engineers from my two existing teams and hiring a <strong>senior AI engineer</strong> for the platform team.</span></li>
-            <li><span class="num">04</span><span>Defined the <strong>integration architecture</strong> between the agentic platform and Guidepoint&rsquo;s core CRM, including <strong>MCP tools</strong> that expose CRM operations to agents through defined input and output contracts.</span></li>
-            <li><span class="num">05</span><span>Partnered on auth for agentic systems, using <strong>OAuth2-based delegation</strong> and scoped service credentials to control access at the tool level.</span></li>
+            <li><span class="num">01</span><span>Leading the rebuild of Guidepoint&rsquo;s <strong>agentic platform on Catalyst (Dapr)</strong>, designed around the CTO&rsquo;s requirements for <strong>agent reusability and extensibility</strong>, and planning the migration of existing agents onto it.</span></li>
+            <li><span class="num">02</span><span>Led the move of the company&rsquo;s custom CRM to an <strong>event-driven architecture</strong>. The CRM now publishes a standard set of events that can trigger agentic workflows.</span></li>
+            <li><span class="num">03</span><span>Opened the CRM to AI agents through <strong>MCP tools</strong>. Internally built agents, Claude, and ChatGPT can now read and update CRM requests on behalf of the signed-in user, with audit logging.</span></li>
+            <li><span class="num">04</span><span>Released <strong>AI-created client requests</strong> to all users, which cut median creation time by <span class="clay">about 74%</span>. AI created <span class="clay">38% of new requests in the fourth quarter</span>, up from 21% in January. A related flow typically recommends advisors within a minute.</span></li>
+            <li><span class="num">05</span><span>Identified that running an LLM on every email in a planned <strong>advisor outreach initiative</strong> would cost too much at the company&rsquo;s volume. Product agreed to a <strong>deterministic, scheduled design</strong>, and I led the build-or-buy evaluation and the implementation plan.</span></li>
+            <li><span class="num">06</span><span>Automated the capture of <strong>client email replies</strong> in the CRM, which reduced manually written client notes by <span class="clay">16% in the second half of the year</span>, compared with the same months of 2025.</span></li>
+            <li><span class="num">07</span><span>Set the teams&rsquo; standards for <strong>agentic development and LLM testing</strong>, wrote the <strong>leveling guide</strong> for AI product engineers, and kept everyone on the teams through 2026.</span></li>
           </ul>
         </div>
       </article>
@@ -614,7 +614,7 @@ import InnerLayout from '../layouts/InnerLayout.astro';
             transformation effort.
           </p>
           <ul class="actions-list">
-            <li><span class="num">01</span><span>Delivered <strong>LLM-powered features</strong> to automate Request intake workflows, which reduced <span class="clay">time-to-market by about 70%</span>. The work included making prompt output reliable and consistent.</span></li>
+            <li><span class="num">01</span><span>Delivered <strong>LLM-powered features</strong> to automate Request intake workflows. The work included making prompt output reliable and consistent.</span></li>
             <li><span class="num">02</span><span>Redesigned the employee-facing Request interface to streamline Advisor workflows, contributing to an <span class="clay">increase of about 35% in revenue per Request</span>.</span></li>
             <li><span class="num">03</span><span><strong>Established engineering on-call from scratch</strong>, including service ownership, alerting thresholds, escalation paths, and a postmortem practice, using Datadog and Squadcast.</span></li>
             <li><span class="num">04</span><span>Hired and developed a globally distributed team across the U.S. and India &mdash; <span class="clay">3 strategic hires, 2 internal promotions</span>, performance management with full retention.</span></li>
@@ -844,6 +844,7 @@ import InnerLayout from '../layouts/InnerLayout.astro';
           <span class="skill-tag primary">MCP tooling</span>
           <span class="skill-tag primary">LLM integrations</span>
           <span class="skill-tag primary">Prompt reliability</span>
+          <span class="skill-tag primary">LLM integration testing</span>
           <span class="skill-tag primary">Tool / contract design</span>
           <span class="skill-tag primary">Dapr / Catalyst</span>
           <span class="skill-tag primary">Claude Code agent workflows</span>
@@ -971,7 +972,7 @@ import InnerLayout from '../layouts/InnerLayout.astro';
     </section>
   </section>
 
-  <div class="notes">Last revised November 2026</div>
+  <div class="notes">Last revised December 2026</div>
 
   <script>
     // Drives the experience timeline: rail fill follows the reading line
