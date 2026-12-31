@@ -486,11 +486,11 @@ import InnerLayout from '../layouts/InnerLayout.astro';
       .page-intro h1 { font-size: 40px; }
       .lower { grid-template-columns: 1fr; gap: 40px; }
       .tour-band { grid-template-columns: 1fr; gap: 6px; }
-      .role { grid-template-columns: 1fr; gap: 12px; }
+      .role { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .role .role-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
       .role .role-meta .dates,
       .role .role-meta .fact { margin-bottom: 0; }
-      .role .role-meta .pill-row { margin-top: 0; flex-direction: row; }
+      .role .role-meta .pill-row { margin-top: 0; flex-direction: row; flex-wrap: wrap; }
     }
   </style>
 

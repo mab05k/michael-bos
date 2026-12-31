@@ -264,6 +264,11 @@ body {
   gap: 16px;
   flex-wrap: wrap;
 }
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
 .site-footer a {
   color: var(--canyon-shadow);
   text-decoration: none;
