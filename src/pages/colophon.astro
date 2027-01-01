@@ -45,7 +45,7 @@ const buildTime = [
     .topo-lab-bar button:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
 
     .colo-sec { margin-top: 72px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
-    .colo-sec > h2 { margin: 0; font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 600; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--rust); padding-top: 4px; }
+    .colo-sec > h2 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--canyon-ink); }
     .colo-sec p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--canyon-shadow); max-width: 70ch; text-wrap: pretty; }
     .colo-sec code { font-family: var(--font-mono); font-size: 0.88em; background: var(--card-bg); padding: 1px 6px; border-radius: var(--r-sm); font-variant-ligatures: none; }
 
@@ -53,7 +53,7 @@ const buildTime = [
     .colo-stack span {
       height: 28px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: var(--r-sm);
       border: 1px solid var(--hairline-strong); background: var(--card-bg);
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--canyon-shadow);
+      font-family: var(--font-mono); font-size: 11px; color: var(--canyon-shadow);
     }
 
     .colo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -62,7 +62,7 @@ const buildTime = [
     .colo-card p { margin: 0; font-size: 14px; line-height: 1.55; }
 
     .colo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .colo-table th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--canyon-fade); padding: 0 12px 8px 0; border-bottom: 1px solid var(--hairline-strong); }
+    .colo-table th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--canyon-fade); padding: 0 12px 8px 0; border-bottom: 1px solid var(--hairline-strong); }
     .colo-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; color: var(--canyon-shadow); line-height: 1.5; }
     .colo-table td:first-child { font-weight: 600; color: var(--canyon-ink); white-space: nowrap; }
     .colo-table td:nth-child(2) { font-family: var(--font-mono); font-size: 12px; color: var(--canyon-fade); white-space: nowrap; }
@@ -84,7 +84,6 @@ const buildTime = [
   <article class="colo">
     <header class="colo-head">
       <div>
-        <div class="eyebrow">Colophon</div>
         <h1>How this site is built.</h1>
         <p>
           This site is a static Astro build. Every page is rendered to HTML ahead of time,

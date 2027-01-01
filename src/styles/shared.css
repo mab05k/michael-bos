@@ -30,8 +30,6 @@ body {
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-12);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--rust);
   font-weight: var(--fw-medium);
 }
@@ -47,8 +45,6 @@ body {
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   font-weight: var(--fw-medium);
-  letter-spacing: var(--tr-caps);
-  text-transform: var(--label-case);
   border-radius: var(--r-pill);
   border: 1px solid var(--hairline-strong);
   background: var(--bg-bone);
@@ -245,8 +241,6 @@ body {
   margin-left: auto;
   font-family: var(--font-mono);
   font-size: var(--fs-11);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--canyon-fade);
 }
 
@@ -257,8 +251,6 @@ body {
   padding: 40px 32px;
   font-family: var(--font-mono);
   font-size: var(--fs-12);
-  text-transform: var(--label-case);
-  letter-spacing: var(--tr-caps);
   color: var(--canyon-fade);
 }
 .site-footer-inner {

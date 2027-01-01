@@ -47,7 +47,6 @@
   --font-mono:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-heading: var(--font-display);   /* project brands swap this for page headings */
   --font-features: 'cv11', 'ss01';
-  --label-case:   uppercase;             /* small mono labels */
   /* Backward compat */
   --font-sans:    var(--font-body);
 
@@ -86,7 +85,6 @@
   --tr-tight:  -0.02em;
   --tr-normal:  0em;
   --tr-wide:    0.04em;
-  --tr-caps:    0.08em;
 
   /* ── Font weights ───────────────────────────────────────── */
   --fw-regular:  400;
@@ -310,8 +308,6 @@ h5, .h5 {
   font-family: var(--font-mono);
   font-size: var(--fs-12);
   font-weight: var(--fw-medium);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--rust);
 }
 
@@ -319,7 +315,7 @@ h5, .h5 {
 .body    { font-size: var(--fs-base); line-height: var(--lh-normal); }
 .body-sm { font-size: var(--fs-sm);   line-height: var(--lh-normal); color: var(--canyon-shadow); }
 .caption { font-size: var(--fs-xs);   line-height: var(--lh-normal); color: var(--canyon-shadow); }
-.micro   { font-size: var(--fs-xs);   line-height: var(--lh-normal); color: var(--canyon-fade); text-transform: uppercase; letter-spacing: var(--tr-wide); }
+.micro   { font-size: var(--fs-xs);   line-height: var(--lh-normal); color: var(--canyon-fade); }
 
 .num, code, kbd, samp {
   font-family: var(--font-mono);

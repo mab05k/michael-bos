@@ -55,9 +55,7 @@
   --font-mono:     'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --font-features: normal;   /* Plex's ss01 swaps in a different "a" */
 
-  /* The app sets nothing in capitals and keeps corners at 8px or less */
-  --label-case: none;
-  --tr-caps:    0em;
+  /* The app keeps corners at 8px or less */
   --r-sm: 2px;
   --r-md: 4px;
   --r-lg: 8px;
