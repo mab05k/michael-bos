@@ -12,9 +12,9 @@ const nodes: Node[] = [
   { id: 'pg',    x: 570, y: 40,  w: 168, h: 62, title: 'PostgreSQL 18', sub: 'tenant-scoped data' },
   { id: 'mq',    x: 570, y: 176, w: 168, h: 62, title: 'RabbitMQ', sub: 'Symfony Messenger' },
   { id: 's3',    x: 570, y: 312, w: 168, h: 62, title: 'Object storage', sub: 'S3-compatible' },
-  { id: 'sch',   x: 794, y: 40,  w: 164, h: 62, title: 'Schedulers', sub: 'recurrence · billing' },
-  { id: 'wk',    x: 794, y: 176, w: 164, h: 62, title: 'Workers', sub: 'notify · identity · media' },
-  { id: 'mail',  x: 794, y: 312, w: 164, h: 62, title: 'Email & SMS', sub: 'delivery providers', kind: 'ext' },
+  { id: 'sch',   x: 784, y: 40,  w: 176, h: 62, title: 'Schedulers', sub: 'recurrence · billing' },
+  { id: 'wk',    x: 784, y: 176, w: 176, h: 62, title: 'Workers', sub: 'notify · identity · media' },
+  { id: 'mail',  x: 784, y: 312, w: 176, h: 62, title: 'Email & SMS', sub: 'delivery providers', kind: 'ext' },
 ];
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
 const R = (id: string) => { const n = byId[id]; return { l: n.x, r: n.x + n.w, t: n.y, b: n.y + n.h, cx: n.x + n.w / 2, cy: n.y + n.h / 2 }; };
@@ -114,17 +114,17 @@ const json = JSON.stringify(scenarios);
         <g class="arch-nodes">
           {nodes.map(n => (
             <g class={`arch-node${n.kind ? ' is-' + n.kind : ''}`} data-node={n.id}>
-              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="10" />
-              <text x={n.x + 14} y={n.y + (n.h > 70 ? 40 : 27)} class="an-title">{n.title}</text>
-              <text x={n.x + 14} y={n.y + (n.h > 70 ? 60 : 46)} class="an-sub">{n.sub}</text>
-              {n.id === 'api' && <text x={n.x + 14} y={n.y + 80} class="an-sub">FrankenPHP · JSON-LD</text>}
+              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="8" />
+              <text x={n.x + 10} y={n.y + (n.h > 70 ? 40 : 27)} class="an-title">{n.title}</text>
+              <text x={n.x + 10} y={n.y + (n.h > 70 ? 60 : 46)} class="an-sub">{n.sub}</text>
+              {n.id === 'api' && <text x={n.x + 10} y={n.y + 80} class="an-sub">FrankenPHP · JSON-LD</text>}
             </g>
           ))}
         </g>
 
         <g class="arch-obs">
-          <rect x="20" y="408" width="930" height="44" rx="10" />
-          <text x="40" y="435" class="an-sub obs-k">OBSERVABILITY</text>
+          <rect x="20" y="408" width="930" height="44" rx="8" />
+          <text x="40" y="435" class="an-sub obs-k">Observability</text>
           <text x="170" y="435" class="an-sub">OpenTelemetry from every service → Grafana Alloy → Loki · Tempo · Mimir · Grafana</text>
         </g>
 
@@ -142,26 +142,26 @@ const json = JSON.stringify(scenarios);
 </div>
 
 <style is:global>
-  .arch { --arch-ink: #3D2418; --arch-accent: #5C6B3E; --arch-hot: #B84A26; }
+  .arch { --arch-accent: var(--canyon-fade); --arch-hot: var(--rust); --arch-line: #C9C4AC; }
   .arch-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
   .arch-tab {
-    height: 32px; padding: 0 14px; border-radius: var(--r-pill);
-    border: 1px solid var(--hairline-strong); background: transparent;
+    height: 32px; padding: 0 14px; border-radius: var(--r-control);
+    border: 1px solid var(--control-edge); background: transparent;
     font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--canyon-fade);
     cursor: pointer; transition: all 180ms var(--ease-out);
   }
   .arch-tab:hover { color: var(--canyon-ink); border-color: var(--canyon-fade); }
-  .arch-tab[aria-selected="true"] { background: var(--canyon-ink); border-color: var(--canyon-ink); color: var(--bg-bone); }
+  .arch-tab[aria-selected="true"] { background: var(--rust); border-color: var(--rust); color: var(--on-accent); }
   .arch-tab:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
   .arch-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
   .arch-canvas {
-    background: #FBF7EE; border: 1px solid var(--hairline); border-radius: var(--r-lg);
+    background: var(--surface-raised); border: 1px solid var(--hairline); border-radius: var(--r-lg);
     padding: 12px; overflow-x: auto;
   }
   .arch-canvas svg { display: block; width: 100%; min-width: 640px; height: auto; }
   .arch-edge {
-    fill: none; stroke: rgba(61, 36, 24, 0.22); stroke-width: 1.5;
-    color: rgba(61, 36, 24, 0.3);
+    fill: none; stroke: var(--arch-line); stroke-width: 1.5;
+    color: var(--arch-line);
     transition: stroke 260ms, color 260ms, opacity 260ms;
   }
   .arch-edge.is-on {
@@ -171,17 +171,17 @@ const json = JSON.stringify(scenarios);
   .arch-edge.is-rev { animation-direction: reverse; }
   .arch-edge.is-dim { opacity: 0.35; }
   @keyframes arch-flow { to { stroke-dashoffset: -22; } }
-  .arch-node rect { fill: #FFFDF8; stroke: rgba(61, 36, 24, 0.22); stroke-width: 1.2; transition: stroke 260ms, fill 260ms; }
-  .arch-node.is-core rect { fill: #F4F5EC; stroke: rgba(92, 107, 62, 0.5); }
+  .arch-node rect { fill: var(--bg-bone); stroke: var(--arch-line); stroke-width: 1.2; transition: stroke 260ms, fill 260ms; }
+  .arch-node.is-core rect { fill: var(--bg-sand-deep); stroke: var(--rust); }
   .arch-node.is-ext rect { stroke-dasharray: 4 3; }
-  .arch-node.is-on rect { stroke: var(--arch-hot); stroke-width: 2; fill: #FFF6EE; }
+  .arch-node.is-on rect { stroke: var(--arch-hot); stroke-width: 2; fill: var(--surface-tint); }
   .arch-node.is-dim { opacity: 0.55; }
   .arch-node { transition: opacity 260ms; }
   .an-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; fill: var(--canyon-ink); }
-  .an-sub { font-variant-ligatures: none; font-family: var(--font-mono); font-size: 10.5px; fill: var(--canyon-fade); letter-spacing: 0.02em; }
-  .arch-obs rect { fill: rgba(92, 107, 62, 0.08); stroke: rgba(92, 107, 62, 0.3); stroke-dasharray: 4 3; }
-  .obs-k { fill: var(--arch-accent); font-weight: 700; letter-spacing: 0.08em; }
-  .arch-packet { fill: var(--arch-hot); stroke: #FFF6EE; stroke-width: 2.5; filter: drop-shadow(0 1px 3px rgba(184, 74, 38, 0.5)); }
+  .an-sub { font-variant-ligatures: none; font-family: var(--font-mono); font-size: 9.8px; fill: var(--canyon-fade); }
+  .arch-obs rect { fill: var(--bg-sand); stroke: var(--arch-line); stroke-dasharray: 4 3; }
+  .obs-k { fill: var(--arch-accent); font-weight: 500; }
+  .arch-packet { fill: var(--arch-hot); stroke: var(--bg-bone); stroke-width: 2.5; }
   .arch-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; counter-reset: s; }
   .arch-steps li {
     display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: baseline;
@@ -190,7 +190,7 @@ const json = JSON.stringify(scenarios);
     border: 1px solid transparent;
     transition: background 260ms, color 260ms, border-color 260ms;
   }
-  .arch-steps li.is-on { background: #FFF6EE; color: var(--canyon-ink); border-color: rgba(184, 74, 38, 0.25); }
+  .arch-steps li.is-on { background: var(--surface-tint); color: var(--canyon-ink); border-color: var(--hairline-strong); }
   .as-n { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--rust); }
   @media (max-width: 960px) {
     .arch-body { grid-template-columns: 1fr; }

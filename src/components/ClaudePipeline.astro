@@ -60,7 +60,7 @@ const stages: Stage[] = [
 
 <style is:global>
   .pipe {
-    --me: #B84A26; --agent: #5C6B3E; --gate: #C8881A;
+    --me: var(--rust); --agent: var(--brand-slate); --gate: var(--status-build);
     display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start;
   }
   .pipe-rail { list-style: none; margin: 0; padding: 0; position: relative; }
@@ -71,7 +71,7 @@ const stages: Stage[] = [
   .pipe-rail::after {
     content: ""; position: absolute; left: 15px; top: 18px; width: 2px;
     height: calc((100% - 36px) * var(--prog, 0));
-    background: linear-gradient(var(--agent), var(--me));
+    background: var(--rust);
     transition: height 500ms var(--ease-out);
   }
   .ps-btn {
@@ -94,7 +94,7 @@ const stages: Stage[] = [
   .who-me.is-done .ps-dot, .who-me.is-on .ps-dot { background: var(--me); }
   .who-agent.is-done .ps-dot, .who-agent.is-on .ps-dot { background: var(--agent); }
   .who-gate.is-done .ps-dot, .who-gate.is-on .ps-dot { background: var(--gate); }
-  .pipe-stage.is-on .ps-dot { transform: scale(1.35); box-shadow: 0 0 0 5px rgba(184, 74, 38, 0.12); }
+  .pipe-stage.is-on .ps-dot { transform: scale(1.35); box-shadow: 0 0 0 5px var(--bg-sand-deep); }
   .ps-cmd { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; color: var(--canyon-fade); }
   .ps-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--canyon-shadow); }
   .pipe-stage.is-on .ps-title { color: var(--canyon-ink); }
@@ -108,9 +108,9 @@ const stages: Stage[] = [
   .pd.is-on { display: block; animation: pd-in 320ms var(--ease-out); }
   @keyframes pd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .pd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .pd-step { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--canyon-fade); }
+  .pd-step { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-caps); text-transform: var(--label-case); color: var(--canyon-fade); }
   .pd-who {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: uppercase;
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: var(--label-case);
     padding: 3px 8px; border-radius: var(--r-pill); color: #fff;
   }
   .pd-who.who-me { background: var(--me); }
@@ -118,7 +118,7 @@ const stages: Stage[] = [
   .pd-who.who-gate { background: var(--gate); }
   .pd-text { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: var(--canyon-shadow); text-wrap: pretty; }
   .pd-out { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pd-out span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--canyon-fade); }
+  .pd-out span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: var(--label-case); color: var(--canyon-fade); }
   .pd-out code {
     font-variant-ligatures: none;
     font-family: var(--font-mono); font-size: 12.5px; color: var(--canyon-ink);

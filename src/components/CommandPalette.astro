@@ -80,7 +80,7 @@ const groups = ['Pages', 'Sections', 'Contact'] as const;
     height: 30px; padding: 0 6px 0 10px;
     border-radius: var(--r-pill);
     border: 1px solid var(--hairline-strong);
-    background: color-mix(in oklab, var(--bg-bone) 70%, white);
+    background: var(--surface-raised);
     color: var(--canyon-fade);
     font-family: var(--font-display); font-size: 12.5px; font-weight: 500;
     cursor: pointer;
@@ -109,7 +109,7 @@ const groups = ['Pages', 'Sections', 'Contact'] as const;
   .cmdk-box {
     display: flex; flex-direction: column;
     max-height: min(560px, calc(100vh - 120px));
-    background: #FBF7EE;
+    background: var(--surface-raised);
     border: 1px solid var(--hairline-strong);
     border-radius: 14px;
     box-shadow: 0 24px 60px -12px rgba(31, 20, 12, 0.4);
@@ -125,7 +125,7 @@ const groups = ['Pages', 'Sections', 'Contact'] as const;
   .cmdk-list { overflow-y: auto; padding: 6px 8px 8px; overscroll-behavior: contain; }
   .cmdk-group-label {
     padding: 10px 10px 4px;
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: uppercase;
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: var(--label-case);
     color: var(--canyon-fade);
   }
   .cmdk-item {

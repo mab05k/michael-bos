@@ -15,7 +15,7 @@ const buildTime = [
   { t: 'Climbing ticks', d: 'The biography fetches my Mountain Project tick feed during the build with a ten-second timeout. If the feed is down, the build continues and the page leaves the list out. The grade chart is counted from the same data.' },
   { t: 'Forex chart', d: 'A seeded random generator produces the same ninety candles on every build, and the moving average and crossing markers are calculated and written out as plain SVG.' },
   { t: 'Topographic lines', d: 'The contour lines behind the homepage come from seeded fractal noise traced with marching squares, chained into paths, simplified, and smoothed. The result is served as a separate SVG file so the page HTML stays small.' },
-  { t: 'App media', d: 'The Daybourne screenshots and clips come from that app’s Playwright capture suite. I cropped them with ffmpeg and trimmed the blank lead-in from each clip.' },
+  { t: 'App media', d: 'The Daybourne screenshots and clips come from that app’s Playwright capture suite. They show a demo business with made-up clients.' },
 ];
 ---
 <InnerLayout
@@ -108,7 +108,8 @@ const buildTime = [
       <div>
         <p>
           The site uses Astro 6 with TypeScript in strict mode. Fonts are Inter and
-          JetBrains Mono, self-hosted through Fontsource, and the icons are Lucide. Moving
+          JetBrains Mono, self-hosted through Fontsource, and the icons are Lucide. The
+          Daybourne pages use that app’s own fonts, which are Newsreader and IBM Plex. Moving
           between pages uses Astro's client router and the View Transitions API, and the
           scripts start on its <code>astro:page-load</code> event so they work after both a
           full load and a client-side navigation.

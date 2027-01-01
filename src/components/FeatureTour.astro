@@ -1,7 +1,7 @@
 ---
 // Daybourne feature tour — a tab list beside a browser-framed media stage.
-// Media is captured by the app's own Playwright help-media pipeline (cropped
-// so the pre-rename wordmark in the sidebar never shows). Without JS the first
+// Media is captured by the app's own Playwright help-media pipeline. Colors come
+// from the Daybourne brand in styles/brands.css. Without JS the first
 // feature renders with its poster and every tab still links to its panel.
 export interface Feature {
   id: string;
@@ -112,19 +112,19 @@ const base = '/portfolio/daybourne/';
     overflow: hidden;
     transition: background 220ms var(--ease-out), border-color 220ms var(--ease-out);
   }
-  .tour-tab:hover { background: rgba(92, 107, 62, 0.06); }
-  .tour-tab:focus-visible { outline: 2px solid #5C6B3E; outline-offset: 2px; }
+  .tour-tab:hover { background: var(--surface-tint); }
+  .tour-tab:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
   .tour-tab[aria-selected="true"] {
-    background: #F4F5EC;
-    border-color: rgba(92, 107, 62, 0.22);
+    background: var(--surface-tint);
+    border-color: var(--hairline-strong);
   }
   .tt-num {
     font-family: var(--font-mono);
     font-size: var(--fs-11);
     letter-spacing: var(--tr-caps);
-    color: #8A9670;
+    color: var(--canyon-fade);
   }
-  .tour-tab[aria-selected="true"] .tt-num { color: #5C6B3E; font-weight: 600; }
+  .tour-tab[aria-selected="true"] .tt-num { color: var(--rust); font-weight: 600; }
   .tt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .tt-title {
     font-family: var(--font-display);
@@ -143,7 +143,7 @@ const base = '/portfolio/daybourne/';
     left: 14px; right: 14px; bottom: 6px;
     height: 2px;
     border-radius: 2px;
-    background: rgba(92, 107, 62, 0.12);
+    background: var(--bg-sand-deep);
     opacity: 0;
     transition: opacity 200ms;
   }
@@ -152,7 +152,7 @@ const base = '/portfolio/daybourne/';
     height: 100%;
     width: 100%;
     border-radius: inherit;
-    background: #5C6B3E;
+    background: var(--rust);
     transform-origin: left center;
     transform: scaleX(var(--p, 0));
   }
@@ -160,10 +160,10 @@ const base = '/portfolio/daybourne/';
 
   .tour-stage { min-width: 0; }
   .tour-window {
-    border-radius: 10px;
-    border: 1px solid rgba(92, 107, 62, 0.25);
-    background: #FBFAF5;
-    box-shadow: 0 1px 2px rgba(31,20,12,0.06), 0 18px 40px -18px rgba(31,20,12,0.28);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg-bone);
+    box-shadow: var(--shadow-2);
     overflow: hidden;
   }
   .tw-bar {
@@ -172,11 +172,11 @@ const base = '/portfolio/daybourne/';
     gap: 14px;
     height: 34px;
     padding: 0 12px;
-    background: #EFEEE4;
-    border-bottom: 1px solid rgba(92, 107, 62, 0.18);
+    background: var(--bg-sand);
+    border-bottom: 1px solid var(--hairline);
   }
   .tw-dots { display: inline-flex; gap: 6px; }
-  .tw-dots i { width: 9px; height: 9px; border-radius: 50%; background: #D6D3C2; display: block; }
+  .tw-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--hairline-strong); display: block; }
   .tw-url {
     flex: 1;
     min-width: 0;
@@ -185,23 +185,23 @@ const base = '/portfolio/daybourne/';
     align-items: center;
     padding: 0 10px;
     border-radius: 6px;
-    background: #FBFAF5;
+    background: var(--bg-bone);
     font-family: var(--font-mono);
     font-size: 11px;
-    color: #8A8B7A;
+    color: var(--canyon-fade);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .tw-host { color: #6E7E4D; }
+  .tw-host { color: var(--canyon-shadow); }
   .tw-toggle {
     display: inline-grid;
     place-items: center;
     width: 24px; height: 24px;
     border-radius: 6px;
-    border: 1px solid rgba(92, 107, 62, 0.25);
-    background: #FBFAF5;
-    color: #5C6B3E;
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg-bone);
+    color: var(--rust);
     cursor: pointer;
   }
   .tw-toggle .i-play { display: none; }
@@ -210,8 +210,8 @@ const base = '/portfolio/daybourne/';
 
   .tw-viewport {
     position: relative;
-    aspect-ratio: 1038 / 800;
-    background: #FBFAF5;
+    aspect-ratio: 1280 / 800;
+    background: var(--bg-bone);
   }
   .tour-panel {
     position: absolute;
@@ -242,7 +242,7 @@ const base = '/portfolio/daybourne/';
     border-radius: 18px;
     border: 6px solid #2A2A24;
     box-shadow: 0 20px 40px -12px rgba(31,20,12,0.45);
-    background: #FBFAF5;
+    background: var(--bg-bone);
     transform: translateY(16px);
     opacity: 0;
     transition: transform 520ms var(--ease-out) 120ms, opacity 520ms var(--ease-out) 120ms;
@@ -280,7 +280,7 @@ const base = '/portfolio/daybourne/';
       scroll-snap-align: start;
       grid-template-columns: auto auto;
       padding: 8px 12px 12px;
-      border-color: rgba(92, 107, 62, 0.18);
+      border-color: var(--hairline);
     }
     .tt-line { display: none; }
     .tt-title { font-size: 14px; white-space: nowrap; }

@@ -8,6 +8,7 @@
   --bg-bone:       #F2EAD9;   /* page background — sun-bleached sandstone */
   --bg-sand:       #E5D3B3;   /* card / secondary surface */
   --bg-sand-deep:  #D4BC92;   /* hovered card, inset */
+  --surface-raised: #FBF7EE;  /* menus, diagram canvas */
   --canyon-ink:    #1F140C;   /* primary text — near-black with brown undertone */
   --canyon-shadow: #3D2418;   /* secondary text, deep accents */
   --canyon-fade:   #6E5945;   /* muted body, captions */
@@ -44,6 +45,9 @@
   --font-display: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body:    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-heading: var(--font-display);   /* project brands swap this for page headings */
+  --font-features: 'cv11', 'ss01';
+  --label-case:   uppercase;             /* small mono labels */
   /* Backward compat */
   --font-sans:    var(--font-body);
 
@@ -109,6 +113,7 @@
   --r-lg:   12px;
   --r-xl:   16px;
   --r-pill: 999px;
+  --r-control: var(--r-pill);  /* buttons */
 
   /* ── Shadow (warm-tinted, no glow) ──────────────────────── */
   --shadow-1: 0 1px 2px rgba(31,20,12,0.06), 0 2px 8px rgba(31,20,12,0.04);
@@ -138,6 +143,11 @@
   --z-base: 0;  --z-sticky: 100;  --z-dropdown: 500;
   --z-modal: 1000;  --z-toast: 2000;
 
+}
+
+/* Also declared for [data-brand] (styles/brands.css): an alias resolves where
+   it is declared, so a branded section needs its own copy of these. */
+:root, [data-brand] {
   /* ════════════════════════════════════════════════════════════
      Backward-compatibility aliases
      Old token names resolve to new values so existing page
@@ -248,7 +258,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: 'cv11', 'ss01';
+  font-feature-settings: var(--font-features);
 }
 
 h1, .h1 {
