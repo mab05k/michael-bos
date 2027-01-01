@@ -58,6 +58,7 @@ src/
   styles/
     tokens.css       # Design tokens (desert/Red Rock palette, type, spacing, shadows)
     shared.css       # Imports fonts + tokens; global utilities, nav, footer, pills
+    brands.css       # Project themes ([data-brand]): Daybourne palette + fonts, Forex terminal look
   lib/
     topo.ts          # Seeded noise + marching squares → contour paths (build time and /colophon)
   components/
@@ -81,11 +82,15 @@ src/
     portfolio/daybourne.astro  # Daybourne case study: architecture, decisions, Claude workflow
     colophon.astro   # How the site is built; live contour generator
     topo.svg.ts      # Static endpoint → /topo.svg, generated each build
-public/portfolio/daybourne/  # App screenshots/clips from the fsm Playwright help-media suite,
-                             # cropped so the old "Daybook" wordmark never shows
+public/portfolio/daybourne/  # App screenshots/clips from the fsm Playwright help-media suite
+                             # (client/apps/web/public/help-media), uncropped; clips are 1280x800
 ```
 
 **Design system**: Desert/Red Rock palette — Rust (`--rust`) primary, Ochre accent, Canyon ink on bone/sand surfaces; a navy+brass set for the USN section. Fonts: Inter Variable (display/body) and JetBrains Mono Variable (labels/dates/coords), self-hosted via `@fontsource-variable/*` packages imported at the top of `shared.css`. Old Moss/Clay/Ink token names still resolve through backward-compat aliases in `tokens.css`.
+
+**Project brands**: `brands.css` re-points the site tokens under `[data-brand="daybourne"]` and `[data-brand="forex"]`, so header, footer, palette and pills follow. `InnerLayout`'s `brand` prop themes a whole page (`/portfolio/daybourne`); on `/portfolio` each project is a `.brand-band` section and a script gives the header the brand of the section beneath it. Daybourne values come from the app's `client/apps/web/src/tokens.css`; its design rules include no gradients and corners of 8px or less. New components on these pages should use tokens, not hex values.
+
+**Labels and headings**: sentence case everywhere, shown as written. No `text-transform: uppercase` and no wide letter spacing, including on small mono labels, pills and buttons; only names that are capitals stay so (PHP, CRM). No small label above a heading that repeats the page name or the heading. This follows the Daybourne design system.
 
 **CSS approach**: `shared.css` imports `tokens.css` and defines global utilities (`.pill`, `.sitenav`, `.eyebrow`, `.site-footer`, etc.). Each page adds its own styles in `<style is:global>` blocks — this is intentional since each page is a separate static HTML document.
 

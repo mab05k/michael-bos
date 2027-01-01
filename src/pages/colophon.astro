@@ -14,8 +14,8 @@ const islands = [
 const buildTime = [
   { t: 'Climbing ticks', d: 'The biography fetches my Mountain Project tick feed during the build with a ten-second timeout. If the feed is down, the build continues and the page leaves the list out. The grade chart is counted from the same data.' },
   { t: 'Forex chart', d: 'A seeded random generator produces the same ninety candles on every build, and the moving average and crossing markers are calculated and written out as plain SVG.' },
-  { t: 'Topographic lines', d: 'The contour lines behind the homepage come from seeded fractal noise traced with marching squares, chained into paths, simplified, and smoothed. The result is served as a separate SVG file so the page HTML stays small.' },
-  { t: 'App media', d: 'The Daybourne screenshots and clips come from that app’s Playwright capture suite. I cropped them with ffmpeg and trimmed the blank lead-in from each clip.' },
+  { t: 'Topographic lines', d: 'The contour lines behind the homepage and the portfolio heading come from seeded fractal noise traced with marching squares, chained into paths, simplified, and smoothed. The result is served as a separate SVG file so the page HTML stays small.' },
+  { t: 'App media', d: 'The Daybourne screenshots and clips come from that app’s Playwright capture suite. They show a demo business with made-up clients.' },
 ];
 ---
 <InnerLayout
@@ -45,7 +45,7 @@ const buildTime = [
     .topo-lab-bar button:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
 
     .colo-sec { margin-top: 72px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
-    .colo-sec > h2 { margin: 0; font-family: var(--font-mono); font-size: var(--fs-12); font-weight: 600; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--rust); padding-top: 4px; }
+    .colo-sec > h2 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--canyon-ink); }
     .colo-sec p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--canyon-shadow); max-width: 70ch; text-wrap: pretty; }
     .colo-sec code { font-family: var(--font-mono); font-size: 0.88em; background: var(--card-bg); padding: 1px 6px; border-radius: var(--r-sm); font-variant-ligatures: none; }
 
@@ -53,7 +53,7 @@ const buildTime = [
     .colo-stack span {
       height: 28px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: var(--r-sm);
       border: 1px solid var(--hairline-strong); background: var(--card-bg);
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--canyon-shadow);
+      font-family: var(--font-mono); font-size: 11px; color: var(--canyon-shadow);
     }
 
     .colo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -62,7 +62,7 @@ const buildTime = [
     .colo-card p { margin: 0; font-size: 14px; line-height: 1.55; }
 
     .colo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .colo-table th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--canyon-fade); padding: 0 12px 8px 0; border-bottom: 1px solid var(--hairline-strong); }
+    .colo-table th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--canyon-fade); padding: 0 12px 8px 0; border-bottom: 1px solid var(--hairline-strong); }
     .colo-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; color: var(--canyon-shadow); line-height: 1.5; }
     .colo-table td:first-child { font-weight: 600; color: var(--canyon-ink); white-space: nowrap; }
     .colo-table td:nth-child(2) { font-family: var(--font-mono); font-size: 12px; color: var(--canyon-fade); white-space: nowrap; }
@@ -84,8 +84,7 @@ const buildTime = [
   <article class="colo">
     <header class="colo-head">
       <div>
-        <div class="eyebrow">Colophon</div>
-        <h1>How this site is built.</h1>
+        <h1>How this site is built</h1>
         <p>
           This site is a static Astro build. Every page is rendered to HTML ahead of time,
           the styles are hand-written CSS on top of a small set of design tokens, and the
@@ -108,7 +107,8 @@ const buildTime = [
       <div>
         <p>
           The site uses Astro 6 with TypeScript in strict mode. Fonts are Inter and
-          JetBrains Mono, self-hosted through Fontsource, and the icons are Lucide. Moving
+          JetBrains Mono, self-hosted through Fontsource, and the icons are Lucide. The
+          Daybourne pages use that app’s own fonts, which are Newsreader and IBM Plex. Moving
           between pages uses Astro's client router and the View Transitions API, and the
           scripts start on its <code>astro:page-load</code> event so they work after both a
           full load and a client-side navigation.

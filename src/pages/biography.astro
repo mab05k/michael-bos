@@ -161,7 +161,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">01</span>
           Florida Keys <span class="yr">&middot; before everything</span>
         </div>
-        <h2 class="ch-title">Where I&rsquo;m from.</h2>
+        <h2 class="ch-title">I grew up on the water in the Florida Keys</h2>
         <div class="ch-body">
           <p>
             I grew up in Islamorada, a village in the Florida Keys, and lived there
@@ -228,7 +228,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">02</span>
           Florida State University <span class="yr">&middot; 2005 &mdash; 2009</span>
         </div>
-        <h2 class="ch-title">Garnet &amp; gold.</h2>
+        <h2 class="ch-title">I studied finance at Florida State</h2>
         <div class="ch-body">
           <p>
             In 2005 I was accepted into the College of Business at Florida State
@@ -299,7 +299,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">03</span>
           United States Navy <span class="yr">&middot; 2010 &mdash; 2016</span>
         </div>
-        <h2 class="ch-title">Where I learned my true potential.</h2>
+        <h2 class="ch-title">I became an intelligence specialist for Navy special operations</h2>
         <div class="ch-body">
           <p>
             I enlisted in 2010 with the goal of becoming a Navy SEAL. I made it
@@ -376,7 +376,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">04</span>
           Software engineering <span class="yr">&middot; 2016 &mdash; present</span>
         </div>
-        <h2 class="ch-title">Software became my focus.</h2>
+        <h2 class="ch-title">A hobby in the Navy became my career</h2>
         <div class="ch-body">
           <p>
             I began learning to write code as a hobby while I was still in the Navy,
@@ -403,18 +403,18 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
             auth models that production agentic systems demand.
           </p>
           <div class="tech-stack">
-            <span class="ch-chip">php</span>
-            <span class="ch-chip">symfony</span>
-            <span class="ch-chip">api platform</span>
-            <span class="ch-chip">doctrine</span>
-            <span class="ch-chip">javascript/typescript</span>
-            <span class="ch-chip">apollo</span>
-            <span class="ch-chip">nodejs</span>
-            <span class="ch-chip">docker</span>
-            <span class="ch-chip">kubernetes</span>
-            <span class="ch-chip">ci/cd</span>
-            <span class="ch-chip">azure</span>
-            <span class="ch-chip">observability/open telemetry</span>
+            <span class="ch-chip">PHP</span>
+            <span class="ch-chip">Symfony</span>
+            <span class="ch-chip">API Platform</span>
+            <span class="ch-chip">Doctrine</span>
+            <span class="ch-chip">JavaScript/TypeScript</span>
+            <span class="ch-chip">Apollo</span>
+            <span class="ch-chip">NodeJS</span>
+            <span class="ch-chip">Docker</span>
+            <span class="ch-chip">Kubernetes</span>
+            <span class="ch-chip">CI/CD</span>
+            <span class="ch-chip">Azure</span>
+            <span class="ch-chip">Observability/OpenTelemetry</span>
           </div>
         </div>
       </div>
@@ -449,7 +449,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">05</span>
           UNLV &middot; Executive MBA <span class="yr">&middot; 2022</span>
         </div>
-        <h2 class="ch-title">Growth on the business side.</h2>
+        <h2 class="ch-title">I went back to school to learn the business side</h2>
         <div class="ch-body">
           <p>
             By 2020 I was managing engineers at Switch and wanted to grow on the
@@ -539,7 +539,7 @@ const tickJSON = JSON.stringify(ticks).replace(/<\/script>/gi, '<\\/script>');
           <span class="ch-num">06</span>
           Red Rock Canyon <span class="yr">&middot; now</span>
         </div>
-        <h2 class="ch-title">Another side of Las Vegas.</h2>
+        <h2 class="ch-title">I spend my free time climbing in Red Rock</h2>
         <div class="ch-body">
           <p>
             These days I spend most of my free time trad climbing in Red Rock Canyon,
@@ -965,7 +965,7 @@ html, body { height: 100%; overflow: hidden; }
 .ch-kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-mono); font-size: 12px;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  color: var(--accent);
   transition: color 460ms cubic-bezier(0.2,0.7,0.1,1);
 }
 .ch-kicker .yr { color: var(--fade); transition: color 460ms cubic-bezier(0.2,0.7,0.1,1); }
@@ -978,9 +978,9 @@ html, body { height: 100%; overflow: hidden; }
 }
 .ch-title {
   font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(38px, 5.2vw, 62px); line-height: 1.02;
+  font-size: clamp(32px, 3.5vw, 46px); line-height: 1.08;
   letter-spacing: -0.025em; color: var(--ink);
-  margin: 22px 0 0; text-wrap: balance; max-width: 16ch;
+  margin: 18px 0 0; text-wrap: balance; max-width: 22ch;
   transition: color 460ms cubic-bezier(0.2,0.7,0.1,1);
 }
 .ch-body { margin-top: 22px; max-width: 60ch; }
@@ -995,8 +995,8 @@ html, body { height: 100%; overflow: hidden; }
 .ch-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .ch-chip {
   display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--accent);
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--accent);
   padding: 6px 12px;
   border-radius: 4px;
   border: 1px solid color-mix(in oklab, var(--accent) 42%, transparent);
@@ -1071,7 +1071,7 @@ html, body { height: 100%; overflow: hidden; }
   transition: background 460ms cubic-bezier(0.2,0.7,0.1,1);
 }
 .degree-card .fsu-logo { width:72px; height:72px; flex-shrink:0; object-fit:contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
-.dc-deg { font-family: var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color: var(--accent2); font-weight: bold; }
+.dc-deg { font-family: var(--font-mono); font-size:11px; color: var(--accent2); font-weight: bold; }
 .dc-school { font-family: var(--font-display); font-weight:600; font-size:21px; color:#F6EFE1; margin:5px 0 3px; letter-spacing:-0.01em; }
 .dc-meta { font-family: var(--font-mono); font-size:12px; color:rgba(246,239,225,0.78); letter-spacing:0.03em; }
 .dc-rule { height:4px; margin-top:14px; border-radius:2px; background: linear-gradient(90deg, var(--accent) 0 50%, var(--accent2) 50% 100%); transition: background 460ms cubic-bezier(0.2,0.7,0.1,1); }
@@ -1098,7 +1098,7 @@ html, body { height: 100%; overflow: hidden; }
   padding:13px 0; border-bottom:1px solid rgba(216,178,62,0.18);
 }
 .service-line:last-child { border-bottom:0; }
-.service-k { font-family: var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color: var(--accent); }
+.service-k { font-family: var(--font-mono); font-size:11px; color: var(--accent); }
 .service-v { font-family: var(--font-body); font-size:15px; color: var(--device-ink); }
 .deploy-tally {
   display:flex; align-items:center; gap:16px; justify-content: end;
@@ -1113,7 +1113,6 @@ html, body { height: 100%; overflow: hidden; }
 }
 .deploy-label {
   font-family: var(--font-mono); font-size:11px;
-  letter-spacing:0.1em; text-transform:uppercase;
   color: var(--fade);
 }
 
@@ -1121,7 +1120,7 @@ html, body { height: 100%; overflow: hidden; }
 .ledger { border-radius:14px; border:1px solid var(--line-2); overflow:hidden; background: var(--sand); box-shadow:0 12px 32px rgba(0,0,0,0.12); transition: background 460ms cubic-bezier(0.2,0.7,0.1,1), border-color 460ms cubic-bezier(0.2,0.7,0.1,1); }
 .ledger-head { display:flex; align-items:center; gap:16px; padding:18px 22px; background: color-mix(in oklab, var(--accent) 12%, transparent); border-bottom:1px solid var(--line-2); }
 .ledger-head .seal { width:50px; height:50px; font-size:11px; border-color: var(--accent); color: var(--accent); }
-.lh-deg { font-family: var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color: var(--accent); }
+.lh-deg { font-family: var(--font-mono); font-size:11px; color: var(--accent); }
 .lh-school { font-family: var(--font-display); font-weight:600; font-size:17px; color: var(--ink); margin-top:3px; transition: color 460ms cubic-bezier(0.2,0.7,0.1,1); }
 .ledger-row { display:grid; grid-template-columns:1fr 26px 1fr; align-items:center; gap:12px; padding:14px 22px; border-bottom:1px solid var(--line); }
 .ledger-row:last-child { border-bottom:0; }
@@ -1147,8 +1146,8 @@ html, body { height: 100%; overflow: hidden; }
   transition: background 460ms cubic-bezier(0.2,0.7,0.1,1), border-color 460ms cubic-bezier(0.2,0.7,0.1,1);
 }
 .tick-list-head {
-  font-family: var(--font-mono); font-size:10px; letter-spacing:0.12em;
-  text-transform:uppercase; color: var(--fade);
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--fade);
   padding:10px 16px 8px;
   border-bottom:1px solid var(--line);
   transition: color 460ms cubic-bezier(0.2,0.7,0.1,1), border-color 460ms cubic-bezier(0.2,0.7,0.1,1);
@@ -1177,7 +1176,7 @@ html, body { height: 100%; overflow: hidden; }
 }
 .gc-col.is-top .gc-bar { background: var(--accent); }
 .gc-g { font-family: var(--font-mono); font-size:9.5px; color: var(--fade); letter-spacing:0.02em; white-space:nowrap; line-height:1.2; }
-.gc-cap { margin-top:4px; font-family: var(--font-mono); font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color: var(--fade); }
+.gc-cap { margin-top:4px; font-family: var(--font-mono); font-size: 11px; color: var(--fade); }
 .grade-chart.armed .gc-bar { transform: scaleY(0); }
 .grade-chart.armed .gc-n { opacity:0; }
 .grade-chart.armed.is-in .gc-bar { animation: gc-grow 620ms cubic-bezier(0.2,0.8,0.2,1) both; animation-delay: calc(var(--i) * 55ms); }
@@ -1196,7 +1195,7 @@ html, body { height: 100%; overflow: hidden; }
   .chapter { grid-template-columns: 1fr; gap: 24px; }
   /* Visuals lead on mobile — photos/devices render above the chapter text */
   .ch-right { order: -1; }
-  .ch-title { font-size: clamp(32px, 8vw, 48px); }
+  .ch-title { font-size: clamp(28px, 7.6vw, 40px); }
   .node-label { display: none; }
   .node-dot { margin-bottom: 4px; }
 
@@ -1230,8 +1229,8 @@ html, body { height: 100%; overflow: hidden; }
 .tick-cta {
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; padding: 10px 16px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--accent);
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--accent);
   background: color-mix(in oklab, var(--accent) 8%, transparent);
   border: 0; border-top: 1px solid var(--line);
   cursor: pointer;
@@ -1281,8 +1280,8 @@ html, body { height: 100%; overflow: hidden; }
   color: var(--ink); letter-spacing: -0.01em;
 }
 .tp-sub {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--fade); margin-top: 4px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--fade); margin-top: 4px;
 }
 .tp-close {
   width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px;
@@ -1330,7 +1329,7 @@ html, body { height: 100%; overflow: hidden; }
 
 .tp-more {
   display: block; width: 100%; padding: 14px 24px; flex-shrink: 0;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px;
   color: var(--accent); background: transparent; border: 0; border-top: 1px solid var(--line);
   cursor: pointer;
   transition: background 160ms var(--ease-out);
@@ -1340,8 +1339,8 @@ html, body { height: 100%; overflow: hidden; }
 
 .tp-empty {
   padding: 48px 24px; text-align: center;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
-  color: var(--fade); text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--fade);
 }
 </style>
 

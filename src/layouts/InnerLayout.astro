@@ -2,13 +2,15 @@
 import '../styles/shared.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import { ClientRouter } from 'astro:transitions';
-const { title, description, activePage } = Astro.props;
+// brand: a [data-brand] theme from styles/brands.css for the whole page, header included.
+// flushFooter: no gap above the footer, for pages that end in a full-width band.
+const { title, description, activePage, brand, flushFooter } = Astro.props;
 
 const pageTitle = title ? `${title} — Michael Bos` : 'Michael Bos';
-const pageDescription = description ?? 'Senior Engineering Manager with twelve years building software and leading teams. Based in Las Vegas, NV.';
+const pageDescription = description ?? 'Senior Engineering Manager with 10+ years building software and leading teams. Based in Las Vegas, NV.';
 const canonicalURL = new URL(Astro.url.pathname, 'https://michael-bos.com');
 ---
-<html lang="en">
+<html lang="en" data-brand={brand}>
 <head>
   <meta charset="utf-8">
   <title>{pageTitle}</title>
@@ -32,10 +34,10 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://michael-bos.com');
 
   <slot />
 
-  <footer class="site-footer" style="margin-top: 80px;">
+  <footer class="site-footer" style={flushFooter ? undefined : 'margin-top: 80px;'}>
     <div class="site-footer-inner">
       <div>© 2026 · Michael A. Bos · Las&nbsp;Vegas, NV</div>
-      <div style="display:flex; gap:18px;">
+      <div class="site-footer-links">
         <a href="mailto:mab05k@gmail.com">mab05k@gmail.com</a>
         <a href="https://www.linkedin.com/in/michael-a-bos/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/mab05k" target="_blank" rel="noopener">GitHub</a>

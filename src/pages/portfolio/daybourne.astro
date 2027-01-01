@@ -1,12 +1,13 @@
 ---
 import InnerLayout from '../../layouts/InnerLayout.astro';
+import '../../styles/brands.css';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import ClaudePipeline from '../../components/ClaudePipeline.astro';
 
 const stats = [
   { n: '3', label: 'client apps on one API', sub: 'web, phone, and a Go CLI' },
-  { n: '81', label: 'in-app help articles', sub: 'written alongside the features' },
-  { n: '9', label: 'Claude Code skills', sub: 'plus developer and UAT agents' },
+  { n: '82', label: 'in-app help articles', sub: 'written alongside the features' },
+  { n: '11', label: 'Claude Code skills', sub: 'plus developer and UAT agents' },
   { n: '4', label: 'test layers', sub: 'PHPUnit, Vitest, Go, Playwright' },
 ];
 
@@ -55,61 +56,56 @@ const guardrails = [
 <InnerLayout
   title="Daybourne case study"
   activePage="portfolio"
+  brand="daybourne"
   description="How Michael Bos is building Daybourne, a recurring-service management platform, with Symfony, React, Keycloak, and a pipeline of Claude Code agents."
 >
   <style is:global>
     .cs { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
     .cs-crumb {
       margin-top: 32px;
-      font-family: var(--font-mono); font-size: var(--fs-11); letter-spacing: var(--tr-caps); text-transform: uppercase;
+      font-family: var(--font-mono); font-size: var(--fs-11);
       color: var(--canyon-fade);
     }
     .cs-crumb a { color: var(--rust); text-decoration: none; }
     .cs-crumb a:hover { text-decoration: underline; }
     .cs-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 18px; }
     .cs-id { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .cs-id img { width: 40px; height: 44px; }
     .cs-id .tag {
-      font-family: var(--font-mono); font-size: var(--fs-11); letter-spacing: var(--tr-caps); text-transform: uppercase; color: #6E7E4D;
+      font-family: var(--font-mono); font-size: var(--fs-11); color: var(--canyon-fade);
     }
     .cs-hero h1 {
-      margin: 0 0 18px; font-family: var(--font-display); font-size: 56px; font-weight: 500;
-      letter-spacing: -0.03em; line-height: 1; color: var(--canyon-ink);
+      margin: 0 0 24px; line-height: 1;
     }
+    .cs-hero h1 img { display: block; width: min(330px, 80%); height: auto; }
     .cs-lede { margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: var(--canyon-shadow); text-wrap: pretty; max-width: 60ch; }
     .cs-shot {
-      position: relative; border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(92, 107, 62, 0.25);
-      box-shadow: 0 30px 60px -30px rgba(31, 20, 12, 0.45);
-      transform: perspective(1400px) rotateY(-8deg) rotateX(3deg);
-      transition: transform 600ms var(--ease-out);
+      position: relative; border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-2);
     }
-    .cs-shot:hover { transform: none; }
     .cs-shot img { display: block; width: 100%; height: auto; }
 
     .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
     .cs-stat { padding: 18px 20px; border-radius: var(--r-lg); background: var(--card-bg); border: 1px solid var(--hairline); }
-    .cs-stat .n { font-family: var(--font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; color: var(--rust); line-height: 1; font-variant-numeric: tabular-nums; }
+    .cs-stat .n { font-family: var(--font-heading); font-size: 44px; font-weight: 500; letter-spacing: -0.02em; color: var(--rust); line-height: 1; font-variant-numeric: tabular-nums; }
     .cs-stat .l { margin-top: 8px; font-weight: 600; font-size: 14px; color: var(--canyon-ink); }
     .cs-stat .s { margin-top: 2px; font-size: 13px; color: var(--canyon-fade); }
 
     .cs-sec { margin-top: 88px; }
     .cs-sec-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; margin-bottom: 28px; }
     .cs-sec-head .num {
-      font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--rust);
+      font-family: var(--font-mono); font-size: var(--fs-12); color: var(--rust);
       padding-top: 10px;
     }
-    .cs-sec-head h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.025em; color: var(--canyon-ink); line-height: 1.1; }
+    .cs-sec-head h2 { margin: 0 0 12px; font-family: var(--font-heading); font-size: 36px; font-weight: 500; letter-spacing: -0.01em; color: var(--canyon-ink); line-height: 1.1; }
     .cs-sec-head p { margin: 0 0 10px; font-size: 16px; line-height: 1.65; color: var(--canyon-shadow); max-width: 70ch; text-wrap: pretty; }
 
     .cs-decisions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .cs-dec {
       padding: 22px 24px; border-radius: var(--r-lg); background: var(--card-bg); border: 1px solid var(--hairline);
-      transition: border-color 200ms, transform 200ms var(--ease-out), box-shadow 200ms;
     }
-    .cs-dec:hover { border-color: rgba(184, 74, 38, 0.35); transform: translateY(-2px); box-shadow: var(--shadow-2); }
-    .cs-dec .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--rust); }
-    .cs-dec h3 { margin: 6px 0 10px; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--canyon-ink); }
+    .cs-dec .k { font-family: var(--font-mono); font-size: 11px; color: var(--rust); }
+    .cs-dec h3 { margin: 6px 0 10px; font-family: var(--font-heading); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; color: var(--canyon-ink); }
     .cs-dec p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--canyon-shadow); text-wrap: pretty; }
 
     .cs-guard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; margin-top: 32px; }
@@ -119,21 +115,22 @@ const guardrails = [
 
     .cs-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 40px; }
     .cs-media p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: var(--canyon-shadow); text-wrap: pretty; }
-    .cs-media .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--hairline-strong); box-shadow: var(--shadow-2); }
+    .cs-media .frame { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--hairline-strong); box-shadow: var(--shadow-2); }
     .cs-media .frame img { display: block; width: 100%; height: auto; }
 
     .cs-next {
       margin-top: 88px; padding: 32px 36px; border-radius: var(--r-lg);
-      background: #F4F5EC; border: 1px solid rgba(92, 107, 62, 0.25);
+      background: var(--rust-deep); color: var(--on-accent);
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
     }
-    .cs-next h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--canyon-ink); }
-    .cs-next p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--canyon-shadow); max-width: 70ch; }
+    .cs-next h2 { margin: 0 0 8px; font-family: var(--font-heading); font-size: 28px; font-weight: 500; color: inherit; }
+    .cs-next p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(251, 250, 245, 0.86); max-width: 70ch; }
     .cs-back {
-      display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: var(--r-pill);
-      background: #5C6B3E; color: #F4F5EC; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: var(--r-control);
+      background: var(--bg-bone); color: var(--rust-deep); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
     }
-    .cs-back:hover { background: #4C5933; color: #F4F5EC; text-decoration: none; }
+    .cs-back:hover { background: var(--bg-sand-deep); color: var(--rust-deep); text-decoration: none; }
+    .cs-back:focus-visible { outline-color: var(--on-accent); }
 
     /* Sections rise in as they scroll into view, where the browser supports it */
     @supports (animation-timeline: view()) {
@@ -149,8 +146,6 @@ const guardrails = [
 
     @media (max-width: 960px) {
       .cs-hero { grid-template-columns: 1fr; gap: 28px; }
-      .cs-hero h1 { font-size: 42px; }
-      .cs-shot { transform: none; }
       .cs-stats { grid-template-columns: repeat(2, 1fr); }
       .cs-sec-head { grid-template-columns: 1fr; gap: 4px; }
       .cs-sec-head .num { padding-top: 0; }
@@ -166,10 +161,9 @@ const guardrails = [
     <header class="cs-hero">
       <div>
         <div class="cs-id">
-          <img src="/daybourne-mark.svg" alt="" />
           <span class="tag">Side project · In progress</span>
         </div>
-        <h1>Daybourne</h1>
+        <h1><img src="/daybourne-logo.svg" alt="Daybourne" width="330" height="60" /></h1>
         <p class="cs-lede">
           Daybourne is a recurring-service management platform for owner-operators with
           one to three people whose revenue comes mostly from repeat clients on a schedule.
@@ -275,14 +269,14 @@ const guardrails = [
         <div>
           <p>
             The help center is part of that definition of done. Every screen has a guide that
-            opens beside the work, and there are 81 articles today. The screenshots and short
-            clips in those guides are captured by a Playwright suite that signs in to a seeded
-            demo business at a fixed date and time, so a recapture produces the same picture
-            every time.
+            opens beside the work, and there are 82 articles today. The screenshots and short
+            clips in those guides are captured by a Playwright suite that signs in to a demo
+            business with made-up clients, so they can be captured again whenever a screen
+            changes.
           </p>
           <p>
-            Every image and clip of the app on this site came from that suite. I cropped them
-            and did not stage anything by hand.
+            Every image and clip of the app on this site came from that suite, and I did not
+            stage any of them by hand.
           </p>
         </div>
         <div class="frame">

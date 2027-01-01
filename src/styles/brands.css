@@ -1,0 +1,105 @@
+/* ============================================================
+   Project brands — a page or section takes on a project's look by
+   setting data-brand. Each block re-points the site's own tokens, so
+   shared components (header, palette, footer, pills) follow along.
+   The aliases in tokens.css are re-declared for [data-brand] too.
+
+   On <html> (InnerLayout's `brand` prop) the whole page changes. On
+   .brand-band only that section does, and /portfolio's script copies
+   the brand of the section under the header onto the header.
+   ============================================================ */
+
+/* Daybourne's own faces, self-hosted */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+/* ── Daybourne — values from the app's tokens.css ──────────── */
+/* The attribute is doubled so these win over :root in any load order */
+[data-brand][data-brand="daybourne"] {
+  color-scheme: light;
+
+  --bg-bone:       #FBFAF5;  /* paper */
+  --bg-sand:       #F4F1E8;  /* panel */
+  --bg-sand-deep:  #E8E9D8;  /* olive-100 */
+  --surface-raised: #FBFAF5;
+  --surface-tint:  #F4F5EC;  /* olive-50 */
+  --canyon-ink:    #1F1E18;
+  --canyon-shadow: #3D3B30;
+  --canyon-fade:   #6B6859;
+
+  --rust:          #5C6B3E;  /* olive-600 */
+  --rust-deep:     #3F4A2B;  /* olive-700 */
+  --rust-soft:     #E8E9D8;
+  --accent:        var(--rust);
+  --on-accent:     #FBFAF5;
+
+  --status-pass:     #496630;  /* moss-ink */
+  --status-pass-bg:  #E5EDD6;
+  --status-build:    #824D18;  /* clay-ink */
+  --status-build-bg: #F4E4CC;
+  --brand-slate:     #4C5A6A;
+
+  --hairline:        #E5E1D0;  /* rule */
+  --hairline-strong: #DDD9C5;
+  --control-edge:    #8F8A74;
+  --focus-ring:      #5C6B3E;
+
+  --font-heading:  'Newsreader Variable', 'Source Serif Pro', Georgia, serif;
+  --font-display:  'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body:     'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:     var(--font-body);
+  --font-mono:     'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-features: normal;   /* Plex's ss01 swaps in a different "a" */
+
+  /* The app keeps corners at 8px or less */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 8px;
+  --r-control: 4px;
+
+  --shadow-1: 0 1px 0 rgba(31,30,24,0.04), 0 1px 2px rgba(31,30,24,0.06);
+  --shadow-2: 0 6px 16px -4px rgba(31,30,24,0.12), 0 2px 4px rgba(31,30,24,0.06);
+}
+
+/* ── Forex Algo Trader — the chart's trading-terminal palette ── */
+[data-brand][data-brand="forex"] {
+  color-scheme: dark;
+
+  --bg-bone:       #0B1426;
+  --bg-sand:       #0E1A30;
+  --bg-sand-deep:  #16243F;
+  --surface-raised: #0E1A30;
+  --surface-tint:  rgba(45, 212, 191, 0.08);
+  --canyon-ink:    #F1F5F9;
+  --canyon-shadow: #CBD5E1;
+  --canyon-fade:   #94A3B8;
+
+  --rust:          #2DD4BF;
+  --rust-deep:     #99F6E4;
+  --rust-soft:     #134E4A;
+  --accent:        var(--rust);
+  --on-accent:     #0B1426;
+
+  --hairline:        rgba(148, 163, 184, 0.16);
+  --hairline-strong: rgba(148, 163, 184, 0.30);
+  --control-edge:    rgba(45, 212, 191, 0.40);
+  --focus-ring:      #2DD4BF;
+
+  --font-heading: var(--font-mono);
+  --r-lg: 6px;
+  --r-md: 4px;
+  --r-sm: 3px;
+  --r-control: 3px;
+}
+
+/* ── A branded section inside an unbranded page ────────────── */
+.brand-band {
+  background: var(--bg-bone);
+  color: var(--canyon-ink);
+  font-family: var(--font-body);
+  font-feature-settings: var(--font-features);
+}

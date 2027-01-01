@@ -30,8 +30,6 @@ body {
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-12);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--rust);
   font-weight: var(--fw-medium);
 }
@@ -47,8 +45,6 @@ body {
   font-family: var(--font-mono);
   font-size: var(--fs-11);
   font-weight: var(--fw-medium);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
   border-radius: var(--r-pill);
   border: 1px solid var(--hairline-strong);
   background: var(--bg-bone);
@@ -92,6 +88,10 @@ body {
   z-index: var(--z-sticky);
   background: var(--bg-bone);
   border-bottom: 1px solid var(--hairline);
+  font-feature-settings: var(--font-features);
+  /* /portfolio re-brands the header while scrolling */
+  transition: background var(--dur-slow) var(--ease-out),
+              border-color var(--dur-slow) var(--ease-out);
 }
 
 .site-header-inner {
@@ -178,10 +178,12 @@ body {
   color: var(--canyon-ink);
   letter-spacing: -0.01em;
   text-decoration: none;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 .brand .slash {
   color: var(--rust);
   font-family: var(--font-mono);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 .brand:hover .wm { color: var(--rust); }
 
@@ -239,8 +241,6 @@ body {
   margin-left: auto;
   font-family: var(--font-mono);
   font-size: var(--fs-11);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--canyon-fade);
 }
 
@@ -251,8 +251,6 @@ body {
   padding: 40px 32px;
   font-family: var(--font-mono);
   font-size: var(--fs-12);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-caps);
   color: var(--canyon-fade);
 }
 .site-footer-inner {
@@ -263,6 +261,11 @@ body {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
+}
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 .site-footer a {
   color: var(--canyon-shadow);

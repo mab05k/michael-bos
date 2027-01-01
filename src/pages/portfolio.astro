@@ -2,6 +2,7 @@
 import InnerLayout from '../layouts/InnerLayout.astro';
 import FeatureTour, { type Feature } from '../components/FeatureTour.astro';
 import ZoneRecovery from '../components/ZoneRecovery.astro';
+import '../styles/brands.css';
 
 const features: Feature[] = [
   {
@@ -13,7 +14,7 @@ const features: Feature[] = [
   {
     id: 'recurring', title: 'Recurring work', line: 'Define a schedule once', path: '/jobs/new',
     video: 'recurrence.mp4', image: 'recurrence-poster.webp',
-    alt: 'Building a weekly Monday, Wednesday and Friday schedule on a new job',
+    alt: 'Building a weekly Monday, Wednesday and Thursday schedule on a new job',
     body: 'An owner sets up a repeating job once, such as every Monday, Wednesday, and Friday at 9 a.m., and every future visit appears on the calendar automatically. A single visit can still be changed without affecting the rest of the series.',
   },
   {
@@ -140,23 +141,39 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
 <InnerLayout
   title="Portfolio"
   activePage="portfolio"
+  flushFooter
   description="Selected projects by Michael A. Bos — including Daybourne, a recurring-service management platform for small businesses, and an autonomous forex algorithmic trading system."
 >
   <style is:global>
-    .port-intro {
-      max-width: 1280px;
-      margin: 32px auto 0;
-      padding: 0 24px;
+    /* The homepage's contour map, behind the heading */
+    .port-hero { position: relative; overflow: hidden; }
+    .port-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url('/topo.svg') 30% 35% / max(1200px, 100%) auto;
+      -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 75%);
+              mask-image: linear-gradient(90deg, #000 35%, transparent 75%);
     }
-    .port-intro .eyebrow { margin-bottom: 12px; }
+    .port-intro {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 56px;
+      align-items: center;
+    }
     .port-intro h1 {
       font-family: var(--font-sans);
-      font-size: 56px;
+      font-size: 40px;
       font-weight: var(--fw-medium);
       letter-spacing: -0.025em;
-      line-height: 1;
+      line-height: 1.1;
       color: var(--ink-900);
-      margin: 0 0 18px;
+      margin: 0 0 12px;
     }
     .port-intro .dek {
       max-width: 68ch;
@@ -166,6 +183,23 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       text-wrap: pretty;
       margin: 0;
     }
+
+    .port-index { border-top: 1px solid var(--hairline-strong); }
+    .port-index a {
+      display: grid;
+      grid-template-columns: 40px 150px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      color: var(--canyon-ink);
+      text-decoration: none;
+    }
+    .port-index .name { font-weight: var(--fw-semibold); }
+    .port-index .what { font-size: var(--fs-14); color: var(--canyon-fade); }
+    .port-index .mark { width: 40px; height: 40px; display: block; }
+    .port-index .go { color: var(--rust); }
+    .port-index a:hover .name { color: var(--rust); }
 
     .port-grid {
       max-width: 1280px;
@@ -195,8 +229,6 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     .port-card .idn {
       font-family: var(--font-mono);
       font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
       color: var(--rust);
     }
     .port-card .title {
@@ -223,179 +255,137 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     .port-card-footer .status {
       font-family: var(--font-mono);
       font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
     }
     .port-card-footer .status.wip { color: var(--rust); }
     .port-card-footer .status.planned { color: var(--ink-500); }
 
-    /* ── Daybourne featured project ──────────────────────────── */
-    .featured-wrap {
+    /* ── Project bands ─────────────────────────────────────────
+       Each project is a full-width section in its own brand
+       (styles/brands.css). The script below hands the brand of the
+       section under the header to the header itself. */
+    .project-band { padding: 72px 0 80px; scroll-margin-top: 40px; }
+    .project-band:first-of-type { border-top: 1px solid var(--hairline); }
+    .project-inner {
       max-width: 1280px;
-      margin: 56px auto 0;
+      margin: 0 auto;
       padding: 0 24px;
     }
-    .featured-label {
+    .project-tagline {
       font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #5C6B3E;
-      margin-bottom: 16px;
+      font-size: var(--fs-13);
+      line-height: 1.5;
+      color: var(--canyon-fade);
+      margin: 0 0 28px;
     }
-    .featured-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(92, 107, 62, 0.25);
-      border-top: 3px solid #5C6B3E;
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-    .featured-content {
-      padding: 40px 44px 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      column-gap: 48px;
-      row-gap: 0;
-    }
-    .featured-identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
-    }
-    .featured-icon {
-      width: 32px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .featured-appname {
-      font-family: var(--font-display);
-      font-size: var(--fs-24);
-      font-weight: var(--fw-semibold);
-      letter-spacing: -0.02em;
-      color: var(--canyon-ink);
-      line-height: 1;
-    }
-    .featured-tagline {
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #6E7E4D;
-      margin-bottom: 20px;
-    }
-    .featured-desc {
+    .project-desc {
       font-size: var(--fs-16);
       line-height: 1.6;
       color: var(--canyon-shadow);
       text-wrap: pretty;
       margin: 0 0 16px;
     }
-    .featured-side {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 20px;
-    }
-    .featured-stack {
+    .project-stack {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .stack-chip {
+    .project-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       height: 26px;
-      padding: 0 12px;
+      padding: 0 10px;
       font-family: var(--font-mono);
-      font-size: var(--fs-11);
+      font-size: var(--fs-12);
       font-weight: var(--fw-medium);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       border-radius: var(--r-sm);
-      border: 1px solid rgba(92, 107, 62, 0.22);
-      background: rgba(244, 245, 236, 0.7);
-      color: #4C5933;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-tint);
+      color: var(--canyon-shadow);
       white-space: nowrap;
     }
-    .featured-footer {
+    .project-footer {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .featured-footer .pill.active {
-      color: #5A7A3E;
-      border-color: #CFDDB4;
-      background: #E5EDD6;
-    }
-    .featured-footer .pill.active .dot { background: #5A7A3E; }
-    .featured-status {
+    .project-status {
       font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #6E7E4D;
+      font-size: var(--fs-12);
+      color: var(--canyon-fade);
+    }
+
+    /* ── Daybourne ───────────────────────────────────────────── */
+    .daybourne-logo { margin: 0 0 14px; line-height: 1; }
+    .daybourne-logo img { display: block; width: min(264px, 75%); height: auto; }
+    .daybourne-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 56px;
+    }
+    .daybourne-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 24px;
+      padding-bottom: 16px;
     }
     .case-link {
       margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 36px;
+      height: 38px;
       padding: 0 16px;
-      border-radius: var(--r-pill);
-      background: #5C6B3E;
-      color: #F4F5EC;
-      font-family: var(--font-display);
+      border-radius: var(--r-control);
+      background: var(--rust);
+      color: var(--on-accent);
       font-size: 14px;
-      font-weight: var(--fw-semibold);
+      font-weight: var(--fw-medium);
       text-decoration: none;
-      transition: background 200ms var(--ease-out);
+      transition: background 160ms var(--ease-out);
     }
-    .case-link svg { transition: transform 200ms var(--ease-out); }
-    .case-link:hover { background: #4C5933; color: #F4F5EC; text-decoration: none; }
-    .case-link:hover svg { transform: translateX(3px); }
-    .case-link:focus-visible { outline: 2px solid #5C6B3E; outline-offset: 3px; }
-    .featured-tour {
-      padding: 28px 44px 36px;
-      border-top: 1px solid rgba(92, 107, 62, 0.15);
-      background: linear-gradient(180deg, rgba(244, 245, 236, 0.55), rgba(244, 245, 236, 0) 240px);
+    .case-link:hover { background: var(--rust-deep); color: var(--on-accent); text-decoration: none; }
+    .case-link:focus-visible { outline-offset: 3px; }
+    .daybourne-tour {
+      margin-top: 40px;
+      padding-top: 36px;
+      border-top: 1px solid var(--hairline);
     }
-    .featured-tour-head {
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #6E7E4D;
-      margin-bottom: 18px;
+    .daybourne-tour-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 20px;
     }
+    .daybourne-tour-head h3 {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .daybourne-tour-head span { font-family: var(--font-mono); font-size: var(--fs-13); color: var(--canyon-fade); }
 
     @media (max-width: 900px) {
-      .featured-content { grid-template-columns: 1fr; padding: 28px 24px 20px; }
-      .featured-side { margin-top: 8px; }
-      .featured-tour { padding: 22px 24px 28px; }
+      .project-band { padding: 48px 0 56px; }
+      .daybourne-content { grid-template-columns: 1fr; }
+      .daybourne-side { margin-top: 12px; padding-bottom: 0; }
       .case-link { margin-left: 0; }
     }
 
-    /* ── Forex Algo Trader featured project ──────────────────────── */
-    .forex-wrap { margin-top: 40px; }
-    .forex-label {
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #0D9488;
-      margin-bottom: 16px;
+    /* ── Forex Algo Trader ───────────────────────────────────── */
+    /* The chart's own grid, carried across the whole section */
+    .forex-band {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
     .forex-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(20, 184, 166, 0.22);
-      border-top: 3px solid #0D9488;
+      background: var(--bg-bone);
+      border: 1px solid var(--hairline-strong);
+      border-top: 2px solid var(--rust);
       border-radius: var(--r-lg);
-      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -406,66 +396,20 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       display: flex;
       flex-direction: column;
     }
-    .forex-identity { margin-bottom: 6px; }
     .forex-appname {
-      font-family: var(--font-display);
-      font-size: var(--fs-24);
+      font-family: var(--font-heading);
+      font-size: 28px;
       font-weight: var(--fw-semibold);
-      letter-spacing: -0.02em;
-      color: var(--ink-900);
-      line-height: 1;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 10px;
     }
-    .forex-tagline {
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #0D9488;
-      margin: 0 0 20px;
-    }
-    .forex-desc {
-      font-size: var(--fs-16);
-      line-height: 1.6;
-      color: var(--ink-700);
-      text-wrap: pretty;
-      margin: 0 0 28px;
-    }
-    .forex-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-    .forex-chip {
-      display: inline-flex;
-      align-items: center;
-      height: 26px;
-      padding: 0 12px;
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      font-weight: var(--fw-medium);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border-radius: var(--r-sm);
-      border: 1px solid rgba(20, 184, 166, 0.25);
-      background: rgba(204, 251, 241, 0.5);
-      color: #0F766E;
-      white-space: nowrap;
-    }
-    .forex-footer {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .forex-content .project-tagline { color: var(--rust); }
+    .forex-content .project-stack { margin: 12px 0 28px; }
+    .forex-content .project-footer {
       margin-top: auto;
       padding-top: 24px;
-      border-top: 1px solid rgba(20, 184, 166, 0.15);
-    }
-    .forex-status {
-      font-family: var(--font-mono);
-      font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
-      color: #0D9488;
+      border-top: 1px solid var(--hairline);
     }
     .forex-chart-panel {
       position: relative;
@@ -516,8 +460,6 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       padding: 0 11px;
       font-family: var(--font-mono);
       font-size: var(--fs-11);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       color: #99F6E4;
       background: rgba(11, 20, 38, 0.8);
       border: 1px solid rgba(45, 212, 191, 0.3);
@@ -532,8 +474,6 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       left: 14px;
       font-family: var(--font-mono);
       font-size: var(--fs-11);
-      letter-spacing: var(--tr-caps);
-      text-transform: uppercase;
       color: rgba(255, 255, 255, 0.22);
       pointer-events: none;
     }
@@ -550,30 +490,38 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     }
 
     @media (max-width: 900px) {
-      .port-intro h1 { font-size: 40px; }
+      .port-intro { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 32px 24px 36px; }
+      .port-index a { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 2px; }
+      .port-index .mark { grid-row: 1 / span 2; }
+      .port-index .what { grid-column: 2; grid-row: 2; }
+      .port-index .go { grid-column: 3; grid-row: 1 / span 2; }
+      .port-intro h1 { font-size: 34px; }
       .port-grid { grid-template-columns: 1fr; }
     }
   </style>
 
+  <div class="port-hero">
   <header class="port-intro">
-    <div class="eyebrow">Portfolio</div>
-    <h1>Selected work.</h1>
-    <p class="dek">
-      A few things I've worked on to build my skills and challenge myself.
-    </p>
+    <div>
+      <h1>Two projects I built on my own</h1>
+      <p class="dek">
+        I worked on these to build my skills and challenge myself.
+      </p>
+    </div>
+    <nav class="port-index" aria-label="Projects on this page">
+      <a href="#daybourne"><img class="mark" src="/daybourne-icon.svg" alt="" width="40" height="40" /><span class="name">Daybourne</span><span class="what">Scheduling and billing app</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#forex"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B1426"/><path d="M12 12v18M28 9v17" stroke="#2DD4BF" stroke-width="1.6"/><path d="M20 10v19" stroke="#F87171" stroke-width="1.6"/><rect x="9.5" y="18" width="5" height="9" rx="1" fill="#2DD4BF"/><rect x="17.5" y="14" width="5" height="9" rx="1" fill="#F87171"/><rect x="25.5" y="12" width="5" height="10" rx="1" fill="#2DD4BF"/></svg><span class="name">Forex Algo Trader</span><span class="what">Automated currency trading</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </nav>
   </header>
+  </div>
 
-  <section class="featured-wrap" id="daybourne" aria-label="Featured project">
-    <div class="featured-label">Side project · In progress</div>
-    <div class="featured-card">
-      <div class="featured-content">
+  <section class="project-band brand-band" id="daybourne" data-brand="daybourne" aria-labelledby="daybourne-h">
+    <div class="project-inner">
+      <div class="daybourne-content">
         <div>
-          <div class="featured-identity">
-            <img src="/daybourne-mark.svg" alt="" class="featured-icon" />
-            <span class="featured-appname">Daybourne</span>
-          </div>
-          <div class="featured-tagline">Scheduling and billing for recurring service businesses · In progress</div>
-          <p class="featured-desc">
+          <h2 class="daybourne-logo" id="daybourne-h"><img src="/daybourne-logo.svg" alt="Daybourne" width="264" height="48" /></h2>
+          <p class="project-tagline">Scheduling and billing for recurring service businesses</p>
+          <p class="project-desc">
             Daybourne is an app for small businesses that provide recurring services, where
             the same clients are visited on a regular schedule. Examples include pool service,
             lawn care and landscaping, and music lessons. Most of these businesses have one to
@@ -582,30 +530,30 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
             texts to clients, monthly bills, and business expenses in one place, so the owner
             spends less time on paperwork.
           </p>
-          <p class="featured-desc">
+          <p class="project-desc">
             I am building it by myself and preparing it for a small group of early users.
             I use Claude Code, an AI coding assistant, to write much of the code, and I set up
             the planning, design, and review steps it works within. The case study covers the
             technical details and how that process works.
           </p>
         </div>
-        <div class="featured-side">
-          <div class="featured-stack">
-            <span class="stack-chip">PHP 8.4 / Symfony</span>
-            <span class="stack-chip">API Platform</span>
-            <span class="stack-chip">PostgreSQL</span>
-            <span class="stack-chip">RabbitMQ</span>
-            <span class="stack-chip">Keycloak SSO</span>
-            <span class="stack-chip">React 19 SPA</span>
-            <span class="stack-chip">Expo / React Native</span>
-            <span class="stack-chip">Go CLI</span>
-            <span class="stack-chip">Playwright</span>
-            <span class="stack-chip">OpenTelemetry</span>
-            <span class="stack-chip">Claude Code</span>
+        <div class="daybourne-side">
+          <div class="project-stack">
+            <span class="project-chip">PHP 8.4 / Symfony</span>
+            <span class="project-chip">API Platform</span>
+            <span class="project-chip">PostgreSQL</span>
+            <span class="project-chip">RabbitMQ</span>
+            <span class="project-chip">Keycloak SSO</span>
+            <span class="project-chip">React 19 SPA</span>
+            <span class="project-chip">Expo / React Native</span>
+            <span class="project-chip">Go CLI</span>
+            <span class="project-chip">Playwright</span>
+            <span class="project-chip">OpenTelemetry</span>
+            <span class="project-chip">Claude Code</span>
           </div>
-          <div class="featured-footer">
+          <div class="project-footer">
             <span class="pill active"><span class="dot"></span>Active</span>
-            <span class="featured-status">In progress</span>
+            <span class="project-status">Side project, in progress</span>
             <a class="case-link" href="/portfolio/daybourne">
               Read the case study
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -613,46 +561,44 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
           </div>
         </div>
       </div>
-      <div class="featured-tour">
-        <div class="featured-tour-head">A tour of the app · Demo data</div>
+      <div class="daybourne-tour">
+        <div class="daybourne-tour-head"><h3>A tour of the app</h3><span>Demo data</span></div>
         <FeatureTour features={features} />
       </div>
     </div>
   </section>
 
-  <section class="featured-wrap forex-wrap" id="forex" aria-label="Forex Algo Trader project">
-    <div class="forex-label">Algorithmic trading · Archived</div>
+  <section class="project-band brand-band forex-band" id="forex" data-brand="forex" aria-labelledby="forex-h">
+    <div class="project-inner">
     <div class="forex-card">
       <div class="forex-content">
-        <div class="forex-identity">
-          <span class="forex-appname">Forex Algo Trader</span>
-        </div>
-        <p class="forex-tagline">Automated currency trading · Ran on a live brokerage account</p>
-        <p class="forex-desc">
+        <h2 class="forex-appname" id="forex-h">Forex Algo Trader</h2>
+        <p class="project-tagline">Automated currency trading · Ran on a live brokerage account</p>
+        <p class="project-desc">
           I wrote a program that traded foreign currencies, such as the US dollar against the
           euro, on its own without me placing the trades. It connected to Oanda, an online
           currency broker, and watched prices around the clock. When the price started moving
           steadily in one direction, the program bought or sold in that direction and aimed to
           close the trade at a small profit.
         </p>
-        <p class="forex-desc">
+        <p class="project-desc">
           When a trade went the wrong way, the program did not simply accept the loss. It used
           a strategy called Zone Recovery, which places a larger trade in the opposite direction
           so that the combined trades end in a small gain once the price moves far enough either
           way. The simulator below shows how this works and why it carries real risk. I no longer
           run or maintain the program.
         </p>
-        <div class="forex-stack">
-          <span class="forex-chip">PHP / Symfony</span>
-          <span class="forex-chip">Oanda API</span>
-          <span class="forex-chip">Heiken Ashi</span>
-          <span class="forex-chip">Zone Recovery</span>
-          <span class="forex-chip">Renko Charts</span>
-          <span class="forex-chip">20-Period MA</span>
+        <div class="project-stack">
+          <span class="project-chip">PHP / Symfony</span>
+          <span class="project-chip">Oanda API</span>
+          <span class="project-chip">Heiken Ashi</span>
+          <span class="project-chip">Zone Recovery</span>
+          <span class="project-chip">Renko Charts</span>
+          <span class="project-chip">20-Period MA</span>
         </div>
-        <div class="forex-footer">
+        <div class="project-footer">
           <span class="pill"><span class="dot"></span>Archived</span>
-          <span class="forex-status">No longer maintained</span>
+          <span class="project-status">No longer maintained</span>
         </div>
       </div>
       <div class="forex-chart-panel" data-forex style={`--ma-delay:${PERIOD * 30}ms; --ma-dur:${(BARS - PERIOD) * 30 + 320}ms`}>
@@ -693,6 +639,7 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       </div>
     </div>
     <ZoneRecovery />
+    </div>
   </section>
 
   <script>
@@ -717,6 +664,34 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
     }
     document.addEventListener('astro:page-load', initForex);
+
+    // The header takes the brand of whichever project is underneath it
+    function initHeaderBrand() {
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const bands = [...document.querySelectorAll<HTMLElement>('.project-band')];
+      if (!header || !bands.length || header.dataset.ready) return;
+      header.dataset.ready = '1';
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const line = header.offsetHeight;
+        const under = bands.find((b) => {
+          const r = b.getBoundingClientRect();
+          return r.top <= line && r.bottom > line;
+        });
+        const brand = under?.dataset.brand;
+        if (brand === header.dataset.brand) return;
+        if (brand) header.dataset.brand = brand;
+        else delete header.dataset.brand;
+      };
+      const queue = () => { raf ||= requestAnimationFrame(update); };
+      const ac = new AbortController();
+      window.addEventListener('scroll', queue, { passive: true, signal: ac.signal });
+      window.addEventListener('resize', queue, { signal: ac.signal });
+      document.addEventListener('astro:before-swap', () => { ac.abort(); cancelAnimationFrame(raf); }, { once: true });
+      update();
+    }
+    document.addEventListener('astro:page-load', initHeaderBrand);
   </script>
 
   <!--<section class="port-grid" aria-label="Portfolio items">-->
