@@ -145,10 +145,22 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
   description="Selected projects by Michael A. Bos — including Daybourne, a recurring-service management platform for small businesses, and an autonomous forex algorithmic trading system."
 >
   <style is:global>
+    /* The homepage's contour map, behind the heading */
+    .port-hero { position: relative; overflow: hidden; }
+    .port-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url('/topo.svg') 30% 35% / max(1200px, 100%) auto;
+      -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 75%);
+              mask-image: linear-gradient(90deg, #000 35%, transparent 75%);
+    }
     .port-intro {
+      position: relative;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 48px 24px;
+      padding: 56px 24px;
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       column-gap: 56px;
@@ -175,7 +187,7 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     .port-index { border-top: 1px solid var(--hairline-strong); }
     .port-index a {
       display: grid;
-      grid-template-columns: 170px minmax(0, 1fr) auto;
+      grid-template-columns: 40px 150px minmax(0, 1fr) auto;
       gap: 16px;
       align-items: center;
       padding: 13px 0;
@@ -185,7 +197,8 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     }
     .port-index .name { font-weight: var(--fw-semibold); }
     .port-index .what { font-size: var(--fs-14); color: var(--canyon-fade); }
-    .port-index svg { color: var(--rust); }
+    .port-index .mark { width: 40px; height: 40px; display: block; }
+    .port-index .go { color: var(--rust); }
     .port-index a:hover .name { color: var(--rust); }
 
     .port-grid {
@@ -478,14 +491,16 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
 
     @media (max-width: 900px) {
       .port-intro { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 32px 24px 36px; }
-      .port-index a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-      .port-index .what { grid-column: 1; grid-row: 2; }
-      .port-index svg { grid-column: 2; grid-row: 1 / span 2; }
+      .port-index a { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 2px; }
+      .port-index .mark { grid-row: 1 / span 2; }
+      .port-index .what { grid-column: 2; grid-row: 2; }
+      .port-index .go { grid-column: 3; grid-row: 1 / span 2; }
       .port-intro h1 { font-size: 34px; }
       .port-grid { grid-template-columns: 1fr; }
     }
   </style>
 
+  <div class="port-hero">
   <header class="port-intro">
     <div>
       <h1>Two projects I built on my own</h1>
@@ -494,10 +509,11 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       </p>
     </div>
     <nav class="port-index" aria-label="Projects on this page">
-      <a href="#daybourne"><span class="name">Daybourne</span><span class="what">Scheduling and billing app</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      <a href="#forex"><span class="name">Forex Algo Trader</span><span class="what">Automated currency trading</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#daybourne"><img class="mark" src="/daybourne-icon.svg" alt="" width="40" height="40" /><span class="name">Daybourne</span><span class="what">Scheduling and billing app</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#forex"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B1426"/><path d="M12 12v18M28 9v17" stroke="#2DD4BF" stroke-width="1.6"/><path d="M20 10v19" stroke="#F87171" stroke-width="1.6"/><rect x="9.5" y="18" width="5" height="9" rx="1" fill="#2DD4BF"/><rect x="17.5" y="14" width="5" height="9" rx="1" fill="#F87171"/><rect x="25.5" y="12" width="5" height="10" rx="1" fill="#2DD4BF"/></svg><span class="name">Forex Algo Trader</span><span class="what">Automated currency trading</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </nav>
   </header>
+  </div>
 
   <section class="project-band brand-band" id="daybourne" data-brand="daybourne" aria-labelledby="daybourne-h">
     <div class="project-inner">
