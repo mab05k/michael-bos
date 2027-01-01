@@ -147,17 +147,21 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
   <style is:global>
     .port-intro {
       max-width: 1280px;
-      margin: 32px auto 0;
-      padding: 0 24px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 56px;
+      align-items: center;
     }
     .port-intro h1 {
       font-family: var(--font-sans);
-      font-size: 56px;
+      font-size: 40px;
       font-weight: var(--fw-medium);
       letter-spacing: -0.025em;
-      line-height: 1;
+      line-height: 1.1;
       color: var(--ink-900);
-      margin: 0 0 18px;
+      margin: 0 0 12px;
     }
     .port-intro .dek {
       max-width: 68ch;
@@ -167,6 +171,22 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
       text-wrap: pretty;
       margin: 0;
     }
+
+    .port-index { border-top: 1px solid var(--hairline-strong); }
+    .port-index a {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      color: var(--canyon-ink);
+      text-decoration: none;
+    }
+    .port-index .name { font-weight: var(--fw-semibold); }
+    .port-index .what { font-size: var(--fs-14); color: var(--canyon-fade); }
+    .port-index svg { color: var(--rust); }
+    .port-index a:hover .name { color: var(--rust); }
 
     .port-grid {
       max-width: 1280px;
@@ -231,7 +251,7 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
        (styles/brands.css). The script below hands the brand of the
        section under the header to the header itself. */
     .project-band { padding: 72px 0 80px; scroll-margin-top: 40px; }
-    .project-band:first-of-type { margin-top: 64px; border-top: 1px solid var(--hairline); }
+    .project-band:first-of-type { border-top: 1px solid var(--hairline); }
     .project-inner {
       max-width: 1280px;
       margin: 0 auto;
@@ -457,16 +477,26 @@ const gridX = [15, 30, 45, 60, 75].map(i => +(PX + step * i).toFixed(1));
     }
 
     @media (max-width: 900px) {
-      .port-intro h1 { font-size: 40px; }
+      .port-intro { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 32px 24px 36px; }
+      .port-index a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+      .port-index .what { grid-column: 1; grid-row: 2; }
+      .port-index svg { grid-column: 2; grid-row: 1 / span 2; }
+      .port-intro h1 { font-size: 34px; }
       .port-grid { grid-template-columns: 1fr; }
     }
   </style>
 
   <header class="port-intro">
-    <h1>Two projects I built on my own</h1>
-    <p class="dek">
-      I worked on these to build my skills and challenge myself.
-    </p>
+    <div>
+      <h1>Two projects I built on my own</h1>
+      <p class="dek">
+        I worked on these to build my skills and challenge myself.
+      </p>
+    </div>
+    <nav class="port-index" aria-label="Projects on this page">
+      <a href="#daybourne"><span class="name">Daybourne</span><span class="what">Scheduling and billing app</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#forex"><span class="name">Forex Algo Trader</span><span class="what">Automated currency trading</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </nav>
   </header>
 
   <section class="project-band brand-band" id="daybourne" data-brand="daybourne" aria-labelledby="daybourne-h">
